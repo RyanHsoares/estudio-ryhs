@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Estúdio Ryhs</title>
-<meta name="claude:search" content="Site de um estúdio que cria sites para comércios locais. Mostra trabalhos feitos em celulares, explica como funciona a demonstração grátis e leva o visitante a pedir um orçamento pelo WhatsApp. Visual escuro, com botões e celulares coloridos, no estilo de uma página de agência ou portfólio de web design.">
+<meta name="claude:search" content="Site de um estúdio que cria sites para comércios locais. Mostra trabalhos feitos em celulares, explica como funciona a demonstração grátis, responde perguntas frequentes e leva o visitante a pedir um orçamento pelo WhatsApp. Visual escuro, com botões e celulares coloridos, no estilo de uma página de agência ou portfólio de web design.">
 <meta name="description" content="Estúdio Ryhs: sites para comércios de Itabira, com demonstração grátis e orçamento pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -12,13 +12,13 @@
 <meta property="og:title" content="Estúdio Ryhs · Sites para comércios de Itabira">
 <meta property="og:description" content="Eu crio o site do seu comércio. Peça sua demonstração grátis pelo WhatsApp.">
 <meta property="og:url" content="https://ryanhsoares.github.io/estudio-ryhs/">
-<meta property="og:image" content="https://ryanhsoares.github.io/estudio-ryhs/og.png?v=20261220a">
+<meta property="og:image" content="https://ryanhsoares.github.io/estudio-ryhs/og.png?v=20261220b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ryanhsoares.github.io/estudio-ryhs/">
-<link rel="icon" type="image/png" href="favicon.png?v=20261220a">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261220a">
+<link rel="icon" type="image/png" href="favicon.png?v=20261220b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261220b">
 <meta name="theme-color" content="#0e0f12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +135,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* botão fixo */
 .float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:56px;padding:0 22px}
 
+/* prova no topo */
+.proof{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.proof a{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;background:var(--s1)}
+.proof a:hover{border-color:var(--mut)}
+.live{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 3px rgba(37,211,102,.18);flex:none}
+.phone.p1,.phone.p2{animation:fl 7s ease-in-out infinite}
+.phone.p2{animation-delay:-3.5s}
+@keyframes fl{50%{translate:0 -10px}}
+
+/* faixa que corre */
+.tick{border-block:1px solid var(--line);background:var(--s1);overflow:hidden}
+.tick div{display:flex;width:max-content;animation:run 38s linear infinite}
+.tick span{display:flex;align-items:center;gap:14px;padding:16px 14px;white-space:nowrap;font-family:Sora,sans-serif;font-weight:500;font-size:17px;color:#d9dbe0}
+.tick span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:14px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* cards de trabalho */
+.card{transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:#3b404b}
+.card .show .phone{transition:transform .35s}
+.card:hover .show .phone{transform:rotate(-2deg) scale(1.02)}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#bff3d2;background:rgba(37,211,102,.12);border-radius:999px;padding:4px 10px}
+
+/* perguntas */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.faq .lead{margin-top:16px}
+.qs{display:grid;gap:10px}
+.qs details{background:var(--s1);border:1px solid var(--line);border-radius:16px}
+.qs summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;min-height:56px;font-family:Sora,sans-serif;font-weight:600;font-size:17px}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary::after{content:"+";font:400 26px/1 Inter,sans-serif;color:var(--acc);transition:transform .2s;flex:none}
+.qs details[open] summary::after{transform:rotate(45deg)}
+.qs summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:16px}
+.qs p{padding:0 20px 20px;color:var(--mut);font-size:15px}
+.num{color:var(--mut);font-size:15px}
+.num b{color:var(--ink);font-weight:600}
+footer a{color:var(--mut);text-decoration:none}
+footer a:hover{color:var(--ink)}
+.fnav{display:flex;gap:18px;flex-wrap:wrap}
+.how .qs details{background:var(--bg)}
+
 @media(max-width:900px){
   nav{display:none}
   header .wrap{justify-content:space-between}
@@ -145,6 +187,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
   .steps::before{display:none}
   .ben{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .faq{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
   header .btn span{display:none}
@@ -158,7 +201,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .float{width:58px;height:58px;padding:0;border-radius:50%}
   .float svg{width:28px;height:28px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.card,.card .show .phone{transition:none}.phone.p1,.phone.p2,.tick div{animation:none}}
 </style>
 </head>
 <body>
@@ -170,6 +213,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a href="#trabalhos">Trabalhos</a>
       <a href="#como">Como funciona</a>
       <a href="#vantagens">O que o site faz</a>
+      <a href="#duvidas">Dúvidas</a>
     </nav>
     <a class="btn wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg><span>Falar no WhatsApp</span></a>
   </div>
@@ -187,14 +231,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <a class="btn ghost" href="#trabalhos">Ver trabalhos</a>
         </div>
         <p class="free"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Demonstração grátis.</b> Você vê o seu site pronto antes de decidir.</span></p>
+        <div class="proof"><span>No ar em Itabira:</span>
+          <a href="https://ryanhsoares.github.io/geracao-fit/" target="_blank" rel="noopener"><i class="live"></i>Geração Fit</a>
+          <a href="https://body-piercing.ryhs.workers.dev" target="_blank" rel="noopener"><i class="live"></i>Body Piercing</a>
+          <a href="https://isacherrys.com.br" target="_blank" rel="noopener"><i class="live"></i>Isa Cherry's</a>
+        </div>
       </div>
       <div class="stage" aria-label="Sites feitos pelo Estúdio Ryhs em celulares">
         <div class="glow"></div>
-        <div class="phone p1"><div class="screen"><img src="img/geracao-fit.jpg?v=20261220a" alt="Site da academia Geração Fit aberto no celular"></div></div>
-        <div class="phone p2"><div class="screen"><img src="img/body-piercing.jpg?v=20261220a" alt="Site do estúdio Body Piercing aberto no celular"></div></div>
+        <div class="phone p1"><div class="screen"><img src="img/geracao-fit.jpg?v=20261220b" alt="Site da academia Geração Fit aberto no celular"></div></div>
+        <div class="phone p2"><div class="screen"><img src="img/body-piercing.jpg?v=20261220b" alt="Site do estúdio Body Piercing aberto no celular"></div></div>
       </div>
     </div>
   </section>
+
+  <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
   <section class="demo band">
     <div class="wrap">
@@ -239,19 +290,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
+  <section class="band how" id="duvidas">
+    <div class="wrap faq">
+      <div>
+        <p class="tag">Dúvidas</p>
+        <h2>Perguntas que todo dono de comércio faz</h2>
+        <p class="lead">Ficou alguma outra? Me chama no WhatsApp que eu respondo.</p>
+      </div>
+      <div class="qs" id="qs"></div>
+    </div>
+  </section>
+
   <section class="end band">
     <div class="wrap">
       <h2>Quer ver como ficaria o site do seu comércio?</h2>
       <p class="lead">Me chama no WhatsApp e eu monto a sua demonstração grátis.</p>
       <a class="btn wa js-wa" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg>Pedir minha demonstração grátis</a>
+      <p class="num">WhatsApp <b>(31) 99507-0575</b></p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Estúdio Ryhs · sites para comércios</span>
-    <span>Itabira, MG</span>
+    <span>Estúdio Ryhs · sites para comércios · Itabira, MG</span>
+    <div class="fnav" aria-label="Rodapé"><a href="#trabalhos">Trabalhos</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="js-wa" href="#">WhatsApp (31) 99507-0575</a></div>
   </div>
 </footer>
 
@@ -273,22 +336,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const works = [
     { nome: "Geração Fit", tipo: "Academia de musculação · João XXIII", cls: "gf", img: "geracao-fit",
       itens: ["Planos e preços em destaque", "Aula experimental grátis marcada pelo WhatsApp", "Rota até a academia pelo Google Maps e Waze", "Equipe e perguntas frequentes"],
-      url: "https://ryanhsoares.github.io/geracao-fit/" },
+      url: "https://ryanhsoares.github.io/geracao-fit/", site: "ryanhsoares.github.io/geracao-fit" },
     { nome: "Body Piercing", tipo: "Estúdio de piercing · Centro de Itabira", cls: "bp", img: "body-piercing",
       itens: ["Tabela de preços clara", "Galeria com fotos e vídeo dos trabalhos", "Monta a mensagem de agendamento e envia pelo WhatsApp", "Endereço no mapa e horário"],
-      url: "https://body-piercing.ryhs.workers.dev" },
+      url: "https://body-piercing.ryhs.workers.dev", site: "body-piercing.ryhs.workers.dev" },
     { nome: "Isa Cherry's", tipo: "Loja de lingerie e moda · Itabira", cls: "ic wide", img: "isa-cherrys", site: "isacherrys.com.br",
       itens: ["Vitrine com busca e filtros por tipo de peça", "Escolha de cor e pedido montado no WhatsApp", "Promoções em destaque no topo"],
       url: "https://isacherrys.com.br" }
   ];
   document.getElementById("work").innerHTML = works.map(w => `
     <article class="card${w.cls.includes("wide") ? " wide" : ""}">
-      <div class="show ${w.cls.replace(" wide", "")}"><div class="phone"><div class="screen"><img src="img/${w.img}.jpg?v=20261220a" alt="Site ${w.nome} no celular"></div></div></div>
+      <div class="show ${w.cls.replace(" wide", "")}"><div class="phone"><div class="screen"><img src="img/${w.img}.jpg?v=20261220b" alt="Site ${w.nome} no celular"></div></div></div>
       <div class="txt">
-        <h3>${w.nome}</h3>
-        <p class="kind">${w.tipo}</p>${w.site ? `<p class="site">${w.site}</p>` : ""}
+        <div class="top"><h3>${w.nome}</h3><span class="badge"><i class="live"></i>No ar</span></div>
+        <p class="kind">${w.tipo}</p><p class="site">${w.site}</p>
         <ul>${w.itens.map(i => `<li>${i}</li>`).join("")}</ul>
-        <a class="open" href="${w.url}" target="_blank" rel="noopener">Abrir o site ${ext}</a>
+        <a class="open" href="${w.url}" target="_blank" rel="noopener">Ver o site ao vivo ${ext}</a>
       </div>
     </article>`).join("");
 
@@ -325,6 +388,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   ];
   document.getElementById("ben").innerHTML = ben.map(b => `
     <div>${svg(b[0])}<h3>${b[1]}</h3><p>${b[2]}</p></div>`).join("");
+
+  const tk = ["Site feito para o celular", "Botão de WhatsApp com mensagem pronta", "Produtos e preços", "Mapa e horário", "Link com foto para divulgar", "Endereço próprio na internet", "Demonstração grátis"];
+  const tkHtml = tk.map(t => `<span>${t}</span>`).join("");
+  document.getElementById("tick").innerHTML = tkHtml + tkHtml;
+
+  const faq = [
+    ["Quanto custa um site?", "Depende do tamanho do site e do que ele precisa ter. Me chama no WhatsApp, eu entendo o que o seu comércio precisa e passo o orçamento antes de começar."],
+    ["A demonstração é grátis mesmo?", "Sim. Eu monto uma primeira versão com as informações do seu comércio e você só decide depois de ver. Se não gostar, não paga nada."],
+    ["Preciso entender de internet?", "Não. Você me manda as informações e as fotos pelo WhatsApp, e eu cuido do resto."],
+    ["E se eu não tiver fotos boas?", "Dá para começar com as fotos que você já usa no Instagram ou no WhatsApp e trocar depois."],
+    ["Já tenho Instagram. Por que ter um site?", "O site junta num link só o que o cliente procura: produtos, preços, horário, endereço e o botão para falar com você. E ajuda quem procura no Google a achar o seu comércio."],
+    ["Posso pedir mudanças?", "Pode. Na fase de ajustes você pede as mudanças até o site ficar do seu jeito."]
+  ];
+  document.getElementById("qs").innerHTML = faq.map((q, i) => `<details${i === 0 ? " open" : ""}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join("");
 }
 </script>
 </body>
